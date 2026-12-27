@@ -87,11 +87,13 @@ for (const group of Object.keys(FORBIDDEN_GROUP_ENV)) {
 const allFiles = await walk(root);
 const htmlFiles = allFiles.filter((file) => file.endsWith(".html"));
 
-// 言語はディレクトリで決める: `.../en/...` 配下だけ英語、それ以外は日本語。
+// 言語はディレクトリで決める: `.../en/...` は英語、`.../ko/...` は韓国語、それ以外は日本語。
 // 2026-09-04 nap-pile（全世界配信・ASC 主言語 en-US）で英語版を追加したため。
 function languageOf(file) {
   const segments = path.relative(root, file).split(path.sep);
-  return segments.includes("en") ? "en" : "ja";
+  if (segments.includes("en")) return "en";
+  if (segments.includes("ko")) return "ko";
+  return "ja";
 }
 
 for (const file of htmlFiles) {
