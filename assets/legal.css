@@ -200,6 +200,46 @@ tr:last-child td {
   font-size: 0.9rem;
 }
 
+h3 {
+  margin: 20px 0 10px;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+blockquote {
+  margin: 12px 0;
+  padding: 14px 18px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+.doc-lead {
+  margin: 8px 0 24px;
+}
+
+table.cols th {
+  width: auto;
+}
+
+[dir="rtl"] th,
+[dir="rtl"] td {
+  text-align: right;
+}
+
+[dir="rtl"] ul,
+[dir="rtl"] ol {
+  padding-right: 1.5rem;
+  padding-left: 0;
+}
+
+[dir="rtl"] .legal-links {
+  padding-right: 0;
+}
+
+[lang="ar"] {
+  font-family: -apple-system, BlinkMacSystemFont, "Geeza Pro", "Noto Naskh Arabic", Tahoma, sans-serif;
+}
+
 @media (max-width: 520px) {
   .container {
     width: min(calc(100% - 24px), 760px);
@@ -226,6 +266,24 @@ tr:last-child td {
 
   td {
     padding-top: 2px;
+  }
+
+  table.cols thead {
+    display: none;
+  }
+
+  table.cols tr {
+    padding: 8px 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  table.cols td {
+    padding: 4px 0;
+    border-bottom: 0;
+  }
+
+  table.cols td:first-child {
+    font-weight: 700;
   }
 
   .legal-links {

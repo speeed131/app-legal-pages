@@ -87,19 +87,29 @@ for (const group of Object.keys(FORBIDDEN_GROUP_ENV)) {
 const allFiles = await walk(root);
 const htmlFiles = allFiles.filter((file) => file.endsWith(".html"));
 
-// 言語はディレクトリで決める: `.../en/...` は英語、`.../ko/...` は韓国語、それ以外は日本語。
-// 2026-09-04 nap-pile（全世界配信・ASC 主言語 en-US）で英語版を追加したため。
+// 言語はディレクトリで決める: `.../en/...`・`.../ko/...`・`.../ar/...`・`.../fr/...`・`.../ja/...` 配下はその言語、
+// それ以外は、そのアプリの manifest の defaultLanguage（無ければ日本語）。
+// 2026-09-04 nap-pile で英語、toeic-listening で韓国語、examen-civique でフランス語（もと）・アラビア語（右から左）を追加した。
+const LANGUAGES = ["en", "ko", "ar", "fr", "ja"];
+const defaultLanguages = new Map();
+for (const file of allFiles.filter((f) => path.basename(f) === "app.json")) {
+  const { defaultLanguage } = JSON.parse(await readFile(file, "utf8"));
+  if (defaultLanguage) defaultLanguages.set(path.dirname(file), defaultLanguage);
+}
 function languageOf(file) {
   const segments = path.relative(root, file).split(path.sep);
-  if (segments.includes("en")) return "en";
-  if (segments.includes("ko")) return "ko";
+  const found = LANGUAGES.find((language) => segments.includes(language));
+  if (found) return found;
+  for (const [directory, language] of defaultLanguages) {
+    if (file.startsWith(directory + path.sep)) return language;
+  }
   return "ja";
 }
 
 for (const file of htmlFiles) {
   const source = await readFile(file, "utf8");
   requireText(file, source.toLowerCase(), "<!doctype html>", "doctype");
-  requireText(file, source, `<html lang="${languageOf(file)}">`, "language");
+  requireText(file, source, `<html lang="${languageOf(file)}"${languageOf(file) === "ar" ? ' dir="rtl"' : ""}>`, "language");
   requireText(file, source, '<meta charset="UTF-8" />', "charset");
   requireText(file, source, 'name="viewport"', "viewport");
   requireText(file, source, "<title>", "title");

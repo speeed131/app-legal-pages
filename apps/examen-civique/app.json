@@ -1,0 +1,61 @@
+{
+  "slug": "examen-civique",
+  "displayName": "Dizaine",
+  "supportEmail": "dhirose.business@gmail.com",
+  "effectiveDate": "29 décembre 2026",
+  "defaultLanguage": "fr",
+  "baseUrl": "https://speeed131.github.io/app-legal-pages/apps/examen-civique/",
+  "documents": [
+    "terms",
+    "privacy-policy",
+    "en/terms",
+    "en/privacy-policy",
+    "ar/terms",
+    "ar/privacy-policy",
+    "ja/terms",
+    "ja/privacy-policy",
+    "ja/tokushoho"
+  ],
+  "localized": {
+    "en": {
+      "displayName": "Dizaine",
+      "effectiveDate": "December 29, 2026"
+    },
+    "ar": {
+      "displayName": "Dizaine",
+      "effectiveDate": "29 ديسمبر 2026"
+    },
+    "ja": {
+      "displayName": "Dizaine",
+      "effectiveDate": "2026年12月29日"
+    }
+  },
+  "requiredPhrases": [
+    "Daiki Hirose"
+  ],
+  "documentRequiredPhrases": {
+    "privacy-policy": [
+      "RevenueCat"
+    ],
+    "en/privacy-policy": [
+      "RevenueCat"
+    ],
+    "ar/privacy-policy": [
+      "RevenueCat"
+    ],
+    "ja/privacy-policy": [
+      "RevenueCat"
+    ]
+  },
+  "forbiddenPhrases": [
+    "TBD",
+    "TODO",
+    "{{",
+    "SUPPRIMER",
+    "Hop",
+    "PostHog"
+  ],
+  "forbiddenPhraseGroups": [
+    "cross-app"
+  ]
+}
