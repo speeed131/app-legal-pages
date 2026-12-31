@@ -35,16 +35,20 @@
   ],
   "documentRequiredPhrases": {
     "privacy-policy": [
-      "RevenueCat"
+      "RevenueCat",
+      "PostHog"
     ],
     "en/privacy-policy": [
-      "RevenueCat"
+      "RevenueCat",
+      "PostHog"
     ],
     "ar/privacy-policy": [
-      "RevenueCat"
+      "RevenueCat",
+      "PostHog"
     ],
     "ja/privacy-policy": [
-      "RevenueCat"
+      "RevenueCat",
+      "PostHog"
     ]
   },
   "forbiddenPhrases": [
@@ -52,8 +56,7 @@
     "TODO",
     "{{",
     "SUPPRIMER",
-    "Hop",
-    "PostHog"
+    "Hop"
   ],
   "forbiddenPhraseGroups": [
     "cross-app"
